@@ -1,0 +1,247 @@
+/* Cores do Marca+ usadas nas quatro páginas */
+:root {
+  --cor-principal: #126b64;
+  --cor-escura: #123d3a;
+  --cor-clara: #e5f2ef;
+  --cor-fundo: #f5f8f7;
+  --cor-texto: #243c39;
+  --cor-realce: #a9decb;
+  --cor-borda: #bfd5cf;
+  --cor-erro: #a52632;
+}
+
+* { box-sizing: border-box; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.55;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+h1, h2, h3 { margin: 0 0 0.75rem; color: var(--cor-escura); line-height: 1.2; }
+h1 { font-size: 2.4rem; letter-spacing: -0.035em; margin-bottom: 1.5rem; }
+h2 { font-size: 1.55rem; letter-spacing: -0.02em; }
+h3 { font-size: 1.2rem; }
+p, ol, ul { margin: 0 0 1rem; }
+ol, ul { padding-left: 1.35rem; }
+li::marker { color: var(--cor-principal); font-weight: bold; }
+section { scroll-margin-top: 1.25rem; }
+section + section, div + section, section + .colunas { margin-top: 2rem; }
+section > :last-child, article > :last-child { margin-bottom: 0; }
+.leitura { max-width: 65ch; }
+img, audio { max-width: 100%; }
+img { display: block; height: auto; }
+address { font-style: normal; line-height: 1.9; }
+a { color: var(--cor-principal); text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+a:hover { color: var(--cor-escura); text-decoration-thickness: 0.12em; }
+:focus-visible { outline: 3px solid #1555ad; outline-offset: 3px; }
+.saltar { position: absolute; left: 1rem; top: -6rem; padding: 0.7rem; background: white; }
+.saltar:focus { top: 0.75rem; z-index: 1; }
+
+/* Cabeçalho e navegação */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1rem max(1.25rem, calc((100% - 69.5rem) / 2));
+  background: var(--cor-escura);
+}
+header a, header a:hover { color: white; text-decoration: none; }
+header a:focus-visible { outline-color: white; }
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+nav ul { list-style: none; padding: 0; margin: 0; }
+.menu-horizontal ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+nav a, .botao {
+  display: block;
+  padding: 0.65rem 1rem;
+  border-radius: 0.45rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+.menu-horizontal a:hover, .menu-horizontal .ativo {
+  background: var(--cor-realce);
+  color: var(--cor-escura);
+}
+.menu-vertical a { padding: 0.8rem; border-bottom: 1px solid var(--cor-borda); }
+.menu-vertical a:hover, .menu-vertical a:focus-visible { background: var(--cor-clara); }
+.botao {
+  display: inline-block;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+  border: 0;
+  background: var(--cor-principal);
+  color: white;
+  cursor: pointer;
+}
+.botao:hover { color: white; background: var(--cor-escura); }
+
+/* Início e ecrãs do protótipo */
+.destaque {
+  padding: 1.6rem;
+  border-radius: 1rem;
+  background: var(--cor-clara);
+}
+.apresentacao {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 0 0 4%;
+  overflow: hidden;
+}
+.apresentacao h1 { font-size: clamp(2.1rem, 4.3vw, 3.5rem); line-height: 1.08; }
+.apresentacao p { max-width: 44ch; font-size: 1.12rem; margin-bottom: 1.65rem; }
+.apresentacao > div { padding: 2.5rem 0; }
+.secundario { display: inline-block; padding: 0.75rem 1rem; font-weight: 600; }
+.prototipo {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin: 0 6% 0 0;
+  padding-top: 10%;
+  align-self: end;
+  background: radial-gradient(circle at 50% 65%, var(--cor-realce) 0 55%, transparent 55.2%);
+}
+.prototipo img {
+  width: 33%;
+  border: 0.32rem solid var(--cor-escura);
+  border-radius: 1.4rem;
+  box-shadow: 0 0.8rem 1.6rem #123d3a30;
+}
+.prototipo img:first-child { transform: translate(12%, 15%) rotate(-9deg); }
+.prototipo img:nth-child(2) { z-index: 1; }
+.prototipo img:last-child { transform: translate(-12%, 15%) rotate(9deg); }
+.destaques { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 1.25rem; }
+.destaques article { flex: 1 1 13rem; display: flex; flex-direction: column; }
+.destaques a { margin-top: auto; font-weight: 600; align-self: flex-start; }
+.cartao, #simulador {
+  padding: 1.5rem;
+  background: white;
+  border: 1px solid var(--cor-borda);
+  border-radius: 0.9rem;
+}
+.cartao svg {
+  width: 2rem;
+  height: 2rem;
+  margin-bottom: 1rem;
+  fill: none;
+  stroke: var(--cor-principal);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Grelhas das páginas interiores */
+.grade-cartoes, .colunas, .layout-servicos, .simulacao {
+  display: grid;
+  gap: 1.5rem;
+}
+.grade-cartoes { grid-template-columns: repeat(3, 1fr); }
+.colunas, .simulacao { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.colunas > section { margin-top: 0; }
+.layout-servicos { grid-template-columns: 14rem minmax(0, 1fr); align-items: start; }
+.conteudo-servicos > a { display: inline-block; margin-top: 1.5rem; }
+.colunas li { margin-bottom: 0.4rem; }
+
+/* Orçamento e contactos */
+form p { margin-bottom: 1rem; }
+label { display: block; margin-bottom: 0.35rem; font-weight: 600; }
+input, select, textarea {
+  display: block;
+  width: 100%;
+  padding: 0.7rem;
+  font: inherit;
+  color: var(--cor-texto);
+  background: white;
+  border: 1px solid #67847f;
+  border-radius: 0.4rem;
+}
+textarea { resize: vertical; }
+[aria-invalid="true"] { border-color: var(--cor-erro); }
+.erro { display: block; font-size: 0.92rem; color: var(--cor-erro); }
+.erro:not(:empty), #estado:not(:empty) { margin-top: 0.45rem; }
+#estado { color: var(--cor-principal); font-weight: 600; margin-bottom: 0; }
+.resumo { padding: 1.25rem; font-variant-numeric: tabular-nums; }
+.resumo p:not(#vazio) { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.45rem; }
+#linhas-carrinho { list-style: none; padding: 0; }
+#linhas-carrinho li { padding: 0.4rem 0; }
+.total { border-top: 1px solid var(--cor-borda); padding-top: 0.7rem; font-size: 1.15rem; font-weight: bold; }
+
+/* Tabelas de serviços e horários */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  font-variant-numeric: tabular-nums;
+}
+caption { margin-bottom: 0.75rem; text-align: left; }
+th, td { padding: 0.7rem; border: 1px solid var(--cor-borda); text-align: left; }
+thead { background: var(--cor-escura); color: white; }
+tbody th, tfoot { background: var(--cor-clara); }
+tfoot { font-size: 0.95rem; }
+footer {
+  padding: 1.5rem 1rem;
+  background: var(--cor-clara);
+  text-align: center;
+  font-size: 0.9rem;
+}
+footer p { margin: 0; }
+
+/* Tablet */
+@media (max-width: 62rem) {
+  .layout-servicos { grid-template-columns: 1fr; }
+  .menu-vertical ul { display: flex; flex-wrap: wrap; }
+  .menu-vertical a { padding: 0.55rem; }
+  .grade-cartoes { grid-template-columns: repeat(2, 1fr); }
+  .apresentacao p { font-size: 1rem; }
+  .contactos th, .contactos td { padding: 0.5rem; font-size: 0.9rem; }
+}
+
+/* Telemóvel */
+@media (max-width: 46rem) {
+  main { padding: 1.5rem 1rem 2rem; }
+  header { flex-direction: column; padding: 0.75rem 0.5rem; }
+  .menu-horizontal ul { justify-content: center; gap: 0.15rem; }
+  .menu-horizontal a { padding: 0.65rem 0.45rem; font-size: 0.92rem; }
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.35rem; }
+  .apresentacao, .simulacao, .colunas, .grade-cartoes { grid-template-columns: minmax(0, 1fr); }
+  .apresentacao { padding: 0; gap: 0; }
+  .apresentacao > div { padding: 1.5rem 1.15rem 0; }
+  .apresentacao h1 { font-size: 1.95rem; }
+  .apresentacao p { margin-bottom: 1rem; }
+  .secundario { padding: 0.75rem 0.4rem; }
+  .prototipo { width: min(91%, 24rem); margin: 0 auto; }
+  .prototipo img { border-width: 0.2rem; border-radius: 0.8rem; }
+  .cartao, #simulador, .resumo { padding: 1rem; }
+  .menu-vertical ul { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .menu-vertical a { height: 100%; }
+  th, td, .contactos th, .contactos td { padding: 0.45rem 0.25rem; font-size: 0.85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  nav a, .botao { transition: none; }
+}

@@ -4,34 +4,69 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sobre nós | Marca+</title>
+  <link rel="icon" href="imagens/calendario.svg">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body id="topo">
+  <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
   <header>
-    <p class="marca"><strong>Marca+</strong></p>
+    <a class="marca" href="index.html"><img src="imagens/calendario.svg" width="40" height="40" alt="">Marca+</a>
     <nav class="menu-horizontal" aria-label="Menu principal">
       <ul>
-          <li><a href="index.html">Início</a></li>
-          <li><a href="sobre.html" class="ativo" aria-current="page">Sobre nós</a></li>
-          <li><a href="servicos.html">Serviços</a></li>
-          <li><a href="contactos.html">Contactos</a></li>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="sobre.html" class="ativo" aria-current="page">Sobre nós</a></li>
+        <li><a href="servicos.html">Serviços</a></li>
+        <li><a href="contactos.html">Contactos</a></li>
       </ul>
     </nav>
   </header>
-  <main>
+  <main id="conteudo">
     <h1>Sobre nós</h1>
     <section class="destaque">
       <h2>História</h2>
-      <p>O Marca+ nasceu como projeto académico de Jason Almeida Varela a partir de uma pergunta simples: como escolher um horário de consulta sem ter de ir à clínica?</p>
+      <p class="leitura">Como escolher um horário de consulta sem ter de ir à clínica? Foi a partir desta pergunta que Jason Almeida Varela criou o Marca+ como projeto académico.</p>
     </section>
+    <div class="colunas">
+      <section>
+        <h2>Missão e visão</h2>
+        <p class="leitura">A nossa missão é simplificar a marcação de consultas. Queremos que pacientes e funcionários possam consultar a mesma informação sobre horários e atendimentos.</p>
+      </section>
+      <section>
+        <h2>Valores</h2>
+        <ul><li>Clareza na informação sobre horários.</li><li>Respeito pelo tempo de cada pessoa.</li><li>Discrição no tratamento dos pedidos.</li></ul>
+      </section>
+    </div>
     <section>
-      <h2>Missão e visão</h2>
-      <p>A nossa missão é simplificar a marcação de consultas. Queremos que pacientes e funcionários possam consultar a mesma informação sobre horários e atendimentos.</p>
+      <h2>O que o Marca+ permite fazer</h2>
+      <p>Seis funcionalidades principais, pensadas para pacientes e para clínicas.</p>
+      <div class="grade-cartoes">
+        <article class="cartao">
+          <h3>Consultar horários</h3>
+          <p>Ver os horários disponíveis de uma clínica antes de marcar.</p>
+        </article>
+        <article class="cartao">
+          <h3>Pedir marcação</h3>
+          <p>Escolher um horário disponível e pedir a marcação à distância.</p>
+        </article>
+        <article class="cartao">
+          <h3>Receber confirmação</h3>
+          <p>Acompanhar o estado do pedido até à confirmação da clínica.</p>
+        </article>
+        <article class="cartao">
+          <h3>Configurar a agenda</h3>
+          <p>A clínica define os dias e horários em que atende pacientes.</p>
+        </article>
+        <article class="cartao">
+          <h3>Rever pedidos</h3>
+          <p>A clínica consulta os pedidos de marcação recebidos.</p>
+        </article>
+        <article class="cartao">
+          <h3>Organizar atendimentos</h3>
+          <p>Ver a lista de consultas marcadas para cada dia.</p>
+        </article>
+      </div>
     </section>
-    <section>
-      <h2>Valores</h2>
-      <ul><li>Clareza na informação sobre horários.</li><li>Respeito pelo tempo de cada pessoa.</li><li>Discrição no tratamento dos pedidos.</li></ul>
-    </section>
-    <section>
+    <section id="confirmacao" class="destaque">
       <h2>Som de confirmação</h2>
       <p>Ouça uma proposta de sinal sonoro para a confirmação de uma consulta no Marca+.</p>
       <audio controls preload="metadata" src="media/confirmacao.wav"></audio>
